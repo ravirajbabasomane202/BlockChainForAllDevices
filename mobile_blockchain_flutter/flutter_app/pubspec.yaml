@@ -1,0 +1,62 @@
+name: mobile_blockchain_flutter 
+description: A mobile-first blockchain app with P2P networking and simple wallet.
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI
+  cupertino_icons: ^1.0.2
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^7.0.1  # For QR scanning
+
+  # Networking
+  flutter_webrtc: ^1.2.0
+  http: ^1.1.0
+
+  # Storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  flutter_secure_storage: ^9.0.0
+
+  # Crypto - NULL SAFE ALTERNATIVES
+  cryptography: ^2.5.0  # Comprehensive crypto including Ed25519
+  crypto: ^3.0.3        # Hashing (SHA, etc.)
+  
+  # Alternative option for Ed25519 specifically:
+  # ed25519_edwards: ^0.3.1
+
+  # Utils
+  uuid: ^4.3.3
+  shared_preferences: ^2.2.2
+
+  shelf: ^1.4.1
+  shelf_router: ^1.1.4
+
+  bs58: ^1.0.2
+
+  flutter_contacts : ^1.1.9+2 
+  permission_handler: ^11.3.1
+  flutter_blue_plus: ^1.31.16
+  file_picker: ^10.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.7
+  mockito: ^5.4.2
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/

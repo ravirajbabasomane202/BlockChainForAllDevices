@@ -1,0 +1,29 @@
+setx PUB_CACHE "D:\My Projects\BlockchainApp\.pub-cache"
+echo $env:PUB_CACHE
+
+.\venv\Scripts\activate
+
+
+
+# Step 1: Flutter clean (removes build artifacts)
+flutter clean
+
+# Step 2: Gradle clean (targets Android-specific caches)
+cd android
+./gradlew clean  # On Windows: gradlew.bat clean
+cd ..
+
+# Step 3: Nuke stubborn caches (if above fails)
+rm -rf build/  # Or del /s /q build on Windows
+rm -rf android/.gradle  # Deletes daemon caches
+rm -rf android/app/build  # Extra clean for app module
+
+# Step 4: Re-fetch deps (resolves any pub cache glitches)
+flutter pub get
+
+# Step 5: Retry run
+flutter run
+
+
+ flutter emulators --launch Pixel_6a  Pixel 6a
+ flutter emulators --launch flutter_emulator
